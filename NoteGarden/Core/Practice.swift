@@ -10,19 +10,34 @@ enum Naming: String, Codable, CaseIterable, Identifiable {
     case letters, solfege
     var id: String { rawValue }
     var title: String { self == .letters ? "A–G" : "Do–Re–Mi" }
+
+    /// What people usually learn where the phone says they live, or in its language. Both come from the
+    /// phone's own settings.
+    static func usual(region: String? = Locale.current.region?.identifier,
+                      language: String? = Locale.preferredLanguages.first) -> Naming {
+        let regions: Set = ["AD", "AO", "AR", "BE", "BG", "BO", "BR", "CL", "CO", "CR", "CU", "DO", "EC", "ES", "FR", "GQ", "GR",
+                            "GT", "HN", "IL", "IT", "LU", "MC", "MD", "MX", "MZ", "NI", "PA", "PE", "PT", "PY", "RO", "RU", "SM",
+                            "SV", "TR", "UA", "UY", "VE"]
+        let languages: Set = ["bg", "ca", "el", "es", "eu", "fr", "gl", "he", "it", "pt", "ro", "ru", "tr", "uk"]
+        let code = language?.split(whereSeparator: { "-_".contains($0) }).first.map { $0.lowercased() }
+        return region.map(regions.contains) == true || code.map(languages.contains) == true ? .solfege : .letters
+    }
 }
 
 enum Scale: String, Codable, CaseIterable, Identifiable {
     case cMajor, gMajor, dMajor, fMajor, bFlatMajor, aMinor, chromatic
     var id: String { rawValue }
-    var title: String {
-        switch self {
-        case .cMajor: "C major"
-        case .gMajor: "G major"
-        case .dMajor: "D major"
-        case .fMajor: "F major"
-        case .bFlatMajor: "B♭ major"
-        case .aMinor: "A natural minor"
+    func title(_ naming: Naming) -> String {
+        func name(_ letter: Int, _ accidental: Int = 0) -> String {
+            Note(letter: letter, accidental: accidental, octave: 4).name(naming)
+        }
+        return switch self {
+        case .cMajor: "\(name(0)) major"
+        case .gMajor: "\(name(4)) major"
+        case .dMajor: "\(name(1)) major"
+        case .fMajor: "\(name(3)) major"
+        case .bFlatMajor: "\(name(6, -1)) major"
+        case .aMinor: "\(name(5)) natural minor"
         case .chromatic: "chromatic"
         }
     }

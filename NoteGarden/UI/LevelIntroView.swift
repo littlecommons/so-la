@@ -12,14 +12,12 @@ struct LevelIntroView: View {
     var body: some View {
         Spread(spacing: 30) {
             VStack(alignment: .leading, spacing: 8) {
-                Text(level.id == 1 ? "first, find your landmarks" : level.title(naming))
+                Text(level.id == 1 ? "first, find middle \(name(0))" : level.title(naming))
                     .font(.largeTitle.weight(.medium)).accessibilityAddTraits(.isHeader)
-                Text(level.id == 1 ? "find a note you know, then count lines and spaces from it." : level.subtitle + ".")
+                Text(level.id == 1 ? "then count up, one line or space at a time." : level.subtitle + ".")
                     .font(.title3).foregroundStyle(Theme.soft)
             }
             .column()
-
-            if level.id == 1 { LandmarkMethodView(naming: naming) }
 
             VStack(alignment: .leading, spacing: 8) {
                 Text(level.id == 1 ? "your first three notes" : "notes to look for")
@@ -28,23 +26,11 @@ struct LevelIntroView: View {
             }
             .column()
         } second: {
-            VStack(spacing: 0) {
-                ForEach(staves.indices, id: \.self) { index in
-                    StaffLine(notes: staves[index], clef: level.displayClef, margin: 24, widest: 640, largest: 20,
-                              labels: staves[index].map { "\($0.name(naming))\($0.octave)" })
-                        .frame(height: staffHeight)
-                }
-            }
-            .frame(maxWidth: .infinity)
-            .padding(.vertical, 14)
-            .background(Theme.field)
-            .accessibilityElement(children: .ignore)
-            .accessibilityLabel(level.focus.map { note in
-                "\(note.name(naming))\(note.octave), \(note.place(in: level.displayClef(for: note))), \(level.displayClef(for: note).title) clef"
-            }.joined(separator: ". "))
+            // By now every landmark has had its own level.
+            if level.id == 8 { LandmarkMethodView(naming: naming) } else { notes }
 
-            Text(level.id == 1
-                 ? "start at middle \(name(0)) and move up one step for each next note."
+            Text(level.id == 1 ? "start at middle \(name(0)) and move up one step for each next note."
+                 : Set(level.notes).isSubset(of: shown) ? "these are the only notes in the quiz."
                  : "use these as anchors. the quiz can also ask about the notes between them.")
                 .foregroundStyle(Theme.soft)
                 .column()
@@ -61,6 +47,26 @@ struct LevelIntroView: View {
             .background(Theme.paper)
         }
         .paperPage("level \(level.id)")
+    }
+
+    private var shown: Set<Note> { Set(level.id == 8 ? Landmark.allCases.map(\.note) : level.focus) }
+
+    /// The level's own notes.
+    private var notes: some View {
+        VStack(spacing: 0) {
+            ForEach(staves.indices, id: \.self) { index in
+                StaffLine(notes: staves[index], clef: level.displayClef, margin: 24, widest: 640, largest: 20,
+                          labels: staves[index].map { "\($0.name(naming))\($0.octave)" })
+                    .frame(height: staffHeight)
+            }
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 14)
+        .background(Theme.field)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(level.focus.map { note in
+            "\(note.name(naming))\(note.octave), \(note.place(in: level.displayClef(for: note))), \(level.displayClef(for: note).title) clef"
+        }.joined(separator: ". "))
     }
 
     /// One staff for each clef.

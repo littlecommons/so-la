@@ -17,7 +17,7 @@ struct PracticeView: View {
                             typed: settings.multipleChoice ? nil : $typed, nextTitle: "next note",
                             answer: answer, next: next) {
                     HStack {
-                        Text(settings.scale.title)
+                        Text(settings.scale.title(settings.naming))
                         Spacer()
                         Text(score)
                     }

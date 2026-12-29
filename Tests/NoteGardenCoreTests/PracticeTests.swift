@@ -105,6 +105,24 @@ func landmarksMatchBothNamingSystems() {
     expect(Landmark.canyon.note == Note(letter: 0, accidental: 0, octave: 2))
 }
 
+func scalesFollowTheNoteNames() {
+    expect(Scale.allCases.map { $0.title(.letters) } == [
+        "C major", "G major", "D major", "F major", "B♭ major", "A natural minor", "chromatic"
+    ])
+    expect(Scale.allCases.map { $0.title(.solfege) } == [
+        "Do major", "Sol major", "Re major", "Fa major", "Si♭ major", "La natural minor", "chromatic"
+    ])
+}
+
+func noteNamesStartWithWhatIsUsualNearby() {
+    expect(Naming.usual(region: "MX", language: "en-MX") == .solfege)
+    expect(Naming.usual(region: "US", language: "es-419") == .solfege)
+    expect(Naming.usual(region: "CA", language: "fr_CA") == .solfege)
+    expect(Naming.usual(region: "US", language: "en-US") == .letters)
+    expect(Naming.usual(region: "DE", language: "de") == .letters)
+    expect(Naming.usual(region: nil, language: nil) == .letters)
+}
+
 func statsAccumulateAndPersist() throws {
     var stats = PracticeStats()
     expect(stats.accuracy == 0)
@@ -206,6 +224,18 @@ func hintsCountFromTheNearestLandmark() {
     expect(hint(3, 1, 0, .bass) == "four steps below canyon C")
     expect(hint(0, 1, 0, .bass) == nil)
     expect(hint(0, 4, 0, .bass) == "it’s middle C, a landmark")
+
+    // A level never counts from a landmark that comes later.
+    let levels = Level.all
+    expect(levels[0].landmarks == [.middle] && levels[1].landmarks == [.trebleG, .middle])
+    expect(levels[6].landmarks == Landmark.allCases && levels[11].landmarks == Landmark.allCases)
+    let e = Note(letter: 2, accidental: 0, octave: 4)
+    expect(Landmark.hint(for: e, in: .treble, naming: .letters, from: levels[0].landmarks) == "two steps above middle C")
+    for level in levels.prefix(8) {
+        for note in level.notes {
+            expect(Landmark.hint(for: note, in: level.displayClef(for: note), naming: .letters, from: level.landmarks) != nil)
+        }
+    }
 }
 
 func roundsKeepTheNotesTheyAsked() {
@@ -252,6 +282,8 @@ struct CoreChecks {
         singleNoteAndEmptySetAreSafe()
         try settingsRoundTrip()
         landmarksMatchBothNamingSystems()
+        scalesFollowTheNoteNames()
+        noteNamesStartWithWhatIsUsualNearby()
         try statsAccumulateAndPersist()
         try levelsUnlockInOrderAndPreserveBestScore()
         levelQuestionsMatchTheCurriculum()
@@ -259,6 +291,6 @@ struct CoreChecks {
         hintsCountFromTheNearestLandmark()
         roundsKeepTheNotesTheyAsked()
         try savedDataFromTheFirstVersionStillLoads()
-        print("Passed all 14 core checks (including 100 randomized questions and every level).")
+        print("Passed all 16 core checks (including 100 randomized questions and every level).")
     }
 }

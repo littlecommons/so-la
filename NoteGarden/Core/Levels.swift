@@ -13,6 +13,12 @@ struct Level: Identifiable {
         clef == .both ? (note.octave <= 3 ? .bass : .treble) : clef
     }
 
+    /// The landmarks met so far, in this level and the ones before it.
+    var landmarks: [Landmark] {
+        let met = Set(Level.all.prefix(id).flatMap(\.notes))
+        return Landmark.allCases.filter { met.contains($0.note) }
+    }
+
     func title(_ naming: Naming) -> String {
         func name(_ letter: Int) -> String { Note(letter: letter, accidental: 0, octave: 4).name(naming) }
         return switch id {
@@ -34,7 +40,7 @@ struct Level: Identifiable {
     func teaching(_ naming: Naming) -> String {
         func name(_ letter: Int) -> String { Note(letter: letter, accidental: 0, octave: 4).name(naming) }
         return switch id {
-        case 1: "middle \(name(0))4 is on a short ledger line below the treble staff. count one line or space at a time: \(name(1))4 is just above it, then \(name(2))4 sits on the bottom line."
+        case 1: "middle \(name(0))4 has a short line of its own below the staff, called a ledger line. each line or space up is the next note: \(name(1))4 is just above it, then \(name(2))4 sits on the bottom line."
         case 2: "the treble clef curls around \(name(4))4 on the second line from the bottom. count outward to find its neighbors."
         case 3: "treble \(name(0))5 sits in the third space from the bottom. count upward through the next line and space."
         case 4: "flag \(name(3))5 is on the top treble line. cloud \(name(0))6 is two ledger lines above it. count every space and line on the way."

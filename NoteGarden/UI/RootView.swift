@@ -45,7 +45,7 @@ struct RootView: View {
                   detail: done == 0 ? "\(Level.all.count) to go" : done == Level.all.count ? "all \(done) done" : "\(done) of \(Level.all.count) done",
                   note: Note(letter: 3, accidental: 0, octave: 4), isMain: true) { path.append(.levels) },
             .init(id: "freePlay", title: "free play",
-                  detail: "\(settings.scale.title), \(settings.clef == .both ? "both clefs" : settings.clef.title + " clef")",
+                  detail: "\(settings.scale.title(settings.naming)), \(settings.clef == .both ? "both clefs" : settings.clef.title + " clef")",
                   note: Note(letter: 5, accidental: 0, octave: 4)) { path.append(.freePlay) },
             .init(id: "stats", title: "stats",
                   detail: store.stats.attempts == 0 ? "nothing read yet" : "\(store.stats.accuracy)% right so far",

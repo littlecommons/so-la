@@ -49,8 +49,8 @@ extension Note {
 
 extension Landmark {
     /// Where to start counting from for a note, if a landmark is near enough to help.
-    static func hint(for note: Note, in clef: Clef, naming: Naming) -> String? {
-        let nearby = allCases.filter {
+    static func hint(for note: Note, in clef: Clef, naming: Naming, from landmarks: [Landmark] = allCases) -> String? {
+        let nearby = landmarks.filter {
             clef == .bass ? $0.note.staffIndex <= Landmark.middle.note.staffIndex : $0.note.staffIndex >= Landmark.middle.note.staffIndex
         }
         guard let landmark = nearby.min(by: {

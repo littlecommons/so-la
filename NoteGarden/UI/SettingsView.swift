@@ -26,12 +26,12 @@ struct SettingsView: View {
                         }
                         .pickerStyle(.segmented)
                         Picker("scale", selection: $settings.scale) {
-                            ForEach(Scale.allCases) { Text($0.title).tag($0) }
+                            ForEach(Scale.allCases) { Text($0.title(settings.naming)).tag($0) }
                         }
                         Stepper("lowest octave: \(settings.lowerOctave)", value: $settings.lowerOctave, in: 1...settings.upperOctave)
                         Stepper("highest octave: \(settings.upperOctave)", value: $settings.upperOctave, in: settings.lowerOctave...6)
                     } header: { header("free play") } footer: {
-                        footer("middle C is C4. sharps and flats are shown beside each note. wide ranges need many ledger lines.")
+                        footer("middle \(name(0)) is \(name(0))4. sharps and flats are shown beside each note. wide ranges need many ledger lines.")
                     }
 
                     Section {
@@ -55,7 +55,7 @@ struct SettingsView: View {
                     }
 
                     Section {
-                        Button("restore defaults") { settings = PracticeSettings() }
+                        Button("restore defaults") { settings = PracticeSettings(naming: .usual()) }
                     } footer: {
                         footer("a change starts free play over with a fresh set of notes. your stats and levels stay.")
                     }

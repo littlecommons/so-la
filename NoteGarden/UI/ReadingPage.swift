@@ -7,6 +7,8 @@ struct ReadingPage<Header: View, Resting: View>: View {
     let notes: [ReadNote]
     let range: StaffRange
     let naming: Naming
+    /// What the hints may count from.
+    var landmarks = Landmark.allCases
     /// The choice that was tapped.
     let selected: String?
     /// Nil until the question is answered.
@@ -120,7 +122,7 @@ struct ReadingPage<Header: View, Resting: View>: View {
 
     private var explanation: String {
         let place = question.note.place(in: question.clef)
-        guard let hint = Landmark.hint(for: question.note, in: question.clef, naming: naming) else { return "\(place)." }
+        guard let hint = Landmark.hint(for: question.note, in: question.clef, naming: naming, from: landmarks) else { return "\(place)." }
         return "\(place), \(hint)."
     }
 

@@ -18,7 +18,7 @@ struct LevelPlayView: View {
                             openNext: openNext, retry: start, back: back)
             } else if let question = round.exercise.question {
                 ReadingPage(question: question, notes: round.notes,
-                            range: StaffRange(notes: level.notes, clef: level.displayClef), naming: naming,
+                            range: StaffRange(notes: level.notes, clef: level.displayClef), naming: naming, landmarks: level.landmarks,
                             selected: round.selected, isRight: round.isRight,
                             nextTitle: round.notes.count == level.questionCount ? "see how it went" : "next note",
                             answer: answer, next: next) {
