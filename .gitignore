@@ -1,0 +1,17 @@
+.DS_Store
+.build/
+.swiftpm/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+
+# Signing and secrets: never commit
+Signing.local.xcconfig
+*.p8
+*.p12
+*.cer
+*.pem
+*.key
+*.mobileprovision
+.env
+.env.*

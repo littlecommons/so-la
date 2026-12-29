@@ -1,0 +1,322 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0000000000000000000000C8 /* NoteGardenApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000064 /* NoteGardenApp.swift */; };
+		0000000000000000000000C9 /* Core/Practice.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000065 /* Core/Practice.swift */; };
+		0000000000000000000000CA /* UI/PracticeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000066 /* UI/PracticeView.swift */; };
+		0000000000000000000000CB /* UI/StaffView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000067 /* UI/StaffView.swift */; };
+		0000000000000000000000CC /* UI/SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000068 /* UI/SettingsView.swift */; };
+		0000000000000000000000CE /* UI/HomeMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000006A /* UI/HomeMenu.swift */; };
+		0000000000000000000000CF /* UI/StatsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000006B /* UI/StatsView.swift */; };
+		0000000000000000000000D0 /* UI/HelpView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000006C /* UI/HelpView.swift */; };
+		0000000000000000000000D1 /* Core/Levels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000006D /* Core/Levels.swift */; };
+		0000000000000000000000D2 /* UI/LevelsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000006E /* UI/LevelsView.swift */; };
+		0000000000000000000000D3 /* UI/LevelIntroView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000006F /* UI/LevelIntroView.swift */; };
+		0000000000000000000000D4 /* UI/LevelPlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000070 /* UI/LevelPlayView.swift */; };
+		0000000000000000000000D5 /* Core/StaffPosition.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000071 /* Core/StaffPosition.swift */; };
+		0000000000000000000000D6 /* Core/Round.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000072 /* Core/Round.swift */; };
+		0000000000000000000000D7 /* UI/Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000073 /* UI/Theme.swift */; };
+		0000000000000000000000D8 /* UI/ScreenLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000074 /* UI/ScreenLayout.swift */; };
+		0000000000000000000000D9 /* UI/ReadingPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000075 /* UI/ReadingPage.swift */; };
+		0000000000000000000000DA /* UI/RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000076 /* UI/RootView.swift */; };
+		0000000000000000000000DB /* UI/Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000077 /* UI/Store.swift */; };
+		0000000000000000000000DC /* UI/Snapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000078 /* UI/Snapshot.swift */; };
+		000000000000000000000202 /* UI/AlsoByLittleCommons.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000203 /* UI/AlsoByLittleCommons.swift */; };
+		000000000000000000000200 /* UI/LittleCommonsIntro.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000201 /* UI/LittleCommonsIntro.swift */; };
+		0000000000000000000000CD /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000069 /* Assets.xcassets */; };
+		0000000000000000000000DD /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000079 /* PrivacyInfo.xcprivacy */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		000000000000000000000300 /* Signing.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signing.xcconfig; sourceTree = "<group>"; };
+		000000000000000000000006 /* NoteGarden.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = NoteGarden.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		000000000000000000000064 /* NoteGardenApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoteGardenApp.swift; sourceTree = "<group>"; };
+		000000000000000000000065 /* Core/Practice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Core/Practice.swift; sourceTree = "<group>"; };
+		000000000000000000000066 /* UI/PracticeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UI/PracticeView.swift; sourceTree = "<group>"; };
+		000000000000000000000067 /* UI/StaffView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UI/StaffView.swift; sourceTree = "<group>"; };
+		000000000000000000000068 /* UI/SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UI/SettingsView.swift; sourceTree = "<group>"; };
+		000000000000000000000069 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		000000000000000000000079 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		00000000000000000000006A /* UI/HomeMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UI/HomeMenu.swift; sourceTree = "<group>"; };
+		00000000000000000000006B /* UI/StatsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UI/StatsView.swift; sourceTree = "<group>"; };
+		00000000000000000000006C /* UI/HelpView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UI/HelpView.swift; sourceTree = "<group>"; };
+		00000000000000000000006D /* Core/Levels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Core/Levels.swift; sourceTree = "<group>"; };
+		00000000000000000000006E /* UI/LevelsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UI/LevelsView.swift; sourceTree = "<group>"; };
+		00000000000000000000006F /* UI/LevelIntroView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UI/LevelIntroView.swift; sourceTree = "<group>"; };
+		000000000000000000000070 /* UI/LevelPlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UI/LevelPlayView.swift; sourceTree = "<group>"; };
+		000000000000000000000071 /* Core/StaffPosition.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Core/StaffPosition.swift; sourceTree = "<group>"; };
+		000000000000000000000072 /* Core/Round.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Core/Round.swift; sourceTree = "<group>"; };
+		000000000000000000000073 /* UI/Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UI/Theme.swift; sourceTree = "<group>"; };
+		000000000000000000000074 /* UI/ScreenLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UI/ScreenLayout.swift; sourceTree = "<group>"; };
+		000000000000000000000075 /* UI/ReadingPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UI/ReadingPage.swift; sourceTree = "<group>"; };
+		000000000000000000000076 /* UI/RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UI/RootView.swift; sourceTree = "<group>"; };
+		000000000000000000000077 /* UI/Store.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UI/Store.swift; sourceTree = "<group>"; };
+		000000000000000000000078 /* UI/Snapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UI/Snapshot.swift; sourceTree = "<group>"; };
+		000000000000000000000203 /* UI/AlsoByLittleCommons.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UI/AlsoByLittleCommons.swift; sourceTree = "<group>"; };
+		000000000000000000000201 /* UI/LittleCommonsIntro.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UI/LittleCommonsIntro.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		000000000000000000000008 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		000000000000000000000003 = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000300 /* Signing.xcconfig */,
+				000000000000000000000004 /* NoteGarden */,
+				000000000000000000000005 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		000000000000000000000004 /* NoteGarden */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000064 /* NoteGardenApp.swift */,
+				000000000000000000000065 /* Core/Practice.swift */,
+				000000000000000000000066 /* UI/PracticeView.swift */,
+				000000000000000000000067 /* UI/StaffView.swift */,
+				000000000000000000000068 /* UI/SettingsView.swift */,
+				00000000000000000000006A /* UI/HomeMenu.swift */,
+				00000000000000000000006B /* UI/StatsView.swift */,
+				00000000000000000000006C /* UI/HelpView.swift */,
+				00000000000000000000006D /* Core/Levels.swift */,
+				00000000000000000000006E /* UI/LevelsView.swift */,
+				00000000000000000000006F /* UI/LevelIntroView.swift */,
+				000000000000000000000070 /* UI/LevelPlayView.swift */,
+				000000000000000000000071 /* Core/StaffPosition.swift */,
+				000000000000000000000072 /* Core/Round.swift */,
+				000000000000000000000073 /* UI/Theme.swift */,
+				000000000000000000000074 /* UI/ScreenLayout.swift */,
+				000000000000000000000075 /* UI/ReadingPage.swift */,
+				000000000000000000000076 /* UI/RootView.swift */,
+				000000000000000000000077 /* UI/Store.swift */,
+				000000000000000000000078 /* UI/Snapshot.swift */,
+				000000000000000000000203 /* UI/AlsoByLittleCommons.swift */,
+				000000000000000000000201 /* UI/LittleCommonsIntro.swift */,
+				000000000000000000000069 /* Assets.xcassets */,
+				000000000000000000000079 /* PrivacyInfo.xcprivacy */,
+			);
+			path = NoteGarden;
+			sourceTree = "<group>";
+		};
+		000000000000000000000005 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000006 /* NoteGarden.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		000000000000000000000002 /* NoteGarden */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 00000000000000000000000B /* Build configuration list for PBXNativeTarget "NoteGarden" */;
+			buildPhases = (
+				000000000000000000000007 /* Sources */,
+				000000000000000000000008 /* Frameworks */,
+				000000000000000000000009 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = NoteGarden;
+			productName = NoteGarden;
+			productReference = 000000000000000000000006 /* NoteGarden.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		000000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					000000000000000000000002 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+				};
+			};
+			buildConfigurationList = 00000000000000000000000A /* Build configuration list for PBXProject "NoteGarden" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 000000000000000000000003;
+			productRefGroup = 000000000000000000000005 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				000000000000000000000002 /* NoteGarden */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		000000000000000000000009 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0000000000000000000000CD /* Assets.xcassets in Resources */,
+				0000000000000000000000DD /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		000000000000000000000007 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0000000000000000000000C8 /* NoteGardenApp.swift in Sources */,
+				0000000000000000000000C9 /* Core/Practice.swift in Sources */,
+				0000000000000000000000CA /* UI/PracticeView.swift in Sources */,
+				0000000000000000000000CB /* UI/StaffView.swift in Sources */,
+				0000000000000000000000CC /* UI/SettingsView.swift in Sources */,
+				0000000000000000000000CE /* UI/HomeMenu.swift in Sources */,
+				0000000000000000000000CF /* UI/StatsView.swift in Sources */,
+				0000000000000000000000D0 /* UI/HelpView.swift in Sources */,
+				0000000000000000000000D1 /* Core/Levels.swift in Sources */,
+				0000000000000000000000D2 /* UI/LevelsView.swift in Sources */,
+				0000000000000000000000D3 /* UI/LevelIntroView.swift in Sources */,
+				0000000000000000000000D4 /* UI/LevelPlayView.swift in Sources */,
+				0000000000000000000000D5 /* Core/StaffPosition.swift in Sources */,
+				0000000000000000000000D6 /* Core/Round.swift in Sources */,
+				0000000000000000000000D7 /* UI/Theme.swift in Sources */,
+				0000000000000000000000D8 /* UI/ScreenLayout.swift in Sources */,
+				0000000000000000000000D9 /* UI/ReadingPage.swift in Sources */,
+				0000000000000000000000DA /* UI/RootView.swift in Sources */,
+				0000000000000000000000DB /* UI/Store.swift in Sources */,
+				0000000000000000000000DC /* UI/Snapshot.swift in Sources */,
+				000000000000000000000202 /* UI/AlsoByLittleCommons.swift in Sources */,
+				000000000000000000000200 /* UI/LittleCommonsIntro.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		00000000000000000000000C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		00000000000000000000000D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		00000000000000000000000E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 000000000000000000000300 /* Signing.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = NoteGarden/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "so la";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.matiasmoran.sola;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		00000000000000000000000F /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 000000000000000000000300 /* Signing.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = NoteGarden/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "so la";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.matiasmoran.sola;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		00000000000000000000000A /* Build configuration list for PBXProject "NoteGarden" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				00000000000000000000000C /* Debug */,
+				00000000000000000000000D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		00000000000000000000000B /* Build configuration list for PBXNativeTarget "NoteGarden" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				00000000000000000000000E /* Debug */,
+				00000000000000000000000F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 000000000000000000000001 /* Project object */;
+}
