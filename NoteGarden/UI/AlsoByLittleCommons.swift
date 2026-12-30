@@ -19,6 +19,7 @@ struct SiblingApp: Identifiable {
         SiblingApp(name: "dian", about: "a paper-like journal for your days", page: "dian", logo: "logo-dian", isRounded: true),
         SiblingApp(name: "abcdash", about: "how fast can you type the alphabet?", page: "abcdash", logo: "logo-abcdash"),
         SiblingApp(name: "dot remote", about: "your coffee scale on one calm screen", page: "dot-remote", logo: "logo-dot-remote"),
+        SiblingApp(name: "pinza", about: "keeps track of your clothes and what needs a wash", page: "pinza", logo: "logo-pinza"),
     ]
 }
 
