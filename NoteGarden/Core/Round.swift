@@ -23,7 +23,9 @@ struct Round {
     }
 
     mutating func ask(_ level: Level) {
-        exercise.next(notes: level.notes, clef: level.clef, mixedClefByRegister: true)
+        let review = level.reviewQuestions.contains(notes.count)
+            ? level.review.filter { landmark in !notes.contains { $0.note == landmark } }.randomElement() : nil
+        exercise.next(notes: level.notes, clef: level.clef, mixedClefByRegister: true, asking: review)
         place()
     }
 

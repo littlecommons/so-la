@@ -96,9 +96,9 @@ extension GraphicsContext {
     }
 
     /// A note with its ledger lines and sign. Open until it has been read.
-    func note(_ note: Note, clef: Clef, at x: CGFloat, _ grid: StaffGrid, filled: Bool, color: Color = Theme.ink) {
+    func note(_ note: Note, clef: Clef, at x: CGFloat, _ grid: StaffGrid, filled: Bool, scale: CGFloat = 1, color: Color = Theme.ink) {
         let y = grid.y(note.step(in: clef))
-        let size = CGSize(width: grid.space * Notehead.ratio, height: grid.space)
+        let size = CGSize(width: grid.space * Notehead.ratio * scale, height: grid.space * scale)
         var ledgers = Path()
         for step in note.ledgerSteps(in: clef) {
             ledgers.move(to: CGPoint(x: x - size.width * 0.85, y: grid.y(step)))
@@ -129,12 +129,8 @@ struct StaffLine: View {
     var marks: [Bool] = []
     /// Room beside the notes. The lines always run the full width.
     var margin: CGFloat = 0
-    /// The most room the notes take, in the middle of wide screens.
-    var widest = CGFloat.infinity
     var largest: CGFloat = 18
     var color = Theme.ink
-    /// Shown under each note.
-    var labels: [String] = []
 
     private typealias Run = (clef: Clef, notes: [Note])
 
@@ -154,7 +150,7 @@ struct StaffLine: View {
             range.highest = max(range.highest, part.highest)
         }
         return StaffGrid(range: range, clef: runs.contains { $0.clef == .treble } ? .treble : .bass,
-                         height: height - (labels.isEmpty ? 0 : 34), largest: largest)
+                         height: height, largest: largest)
     }
 
     var body: some View {
@@ -162,19 +158,14 @@ struct StaffLine: View {
         Canvas { context, size in
             let grid = grid(runs, height: size.height)
             let clefRoom = grid.space * 3.4
-            let width = min(size.width, widest)
-            let gap = (width - margin * 2 - clefRoom * CGFloat(runs.count)) / CGFloat(max(notes.count, 1))
-            var x = (size.width - width) / 2 + margin
+            let gap = (size.width - margin * 2 - clefRoom * CGFloat(runs.count)) / CGFloat(max(notes.count, 1))
+            var x = margin
             var index = 0
             for run in runs {
                 context.clef(run.clef, at: x + grid.space * 0.3, grid, color: color)
                 x += clefRoom
                 for note in run.notes {
                     context.note(note, clef: run.clef, at: x + gap / 2, grid, filled: marks.indices.contains(index) ? marks[index] : true, color: color)
-                    if labels.indices.contains(index) {
-                        context.draw(Text(notes: labels[index]).font(.system(.headline, design: .serif)).foregroundStyle(color),
-                                     at: CGPoint(x: x + gap / 2, y: size.height - 12))
-                    }
                     x += gap
                     index += 1
                 }

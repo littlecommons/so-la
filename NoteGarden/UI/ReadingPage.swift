@@ -65,7 +65,7 @@ struct ReadingPage<Header: View, Resting: View>: View {
     }
 
     private func staff(_ layout: ScreenLayout) -> some View {
-        ScoreStaff(notes: notes, range: range, margin: layout.margin, position: Double(question.id(in: notes)))
+        ScoreStaff(notes: notes, range: range, margin: layout.margin, count: missedCount, naming: naming, position: Double(question.id(in: notes)))
             .animation(reduceMotion ? nil : .smooth(duration: 0.45), value: question.id(in: notes))
             .ignoresSafeArea(edges: .horizontal)
             .accessibilityElement()
@@ -116,6 +116,13 @@ struct ReadingPage<Header: View, Resting: View>: View {
         .multilineTextAlignment(.center)
         .frame(maxWidth: .infinity)
         .accessibilityElement(children: .combine)
+    }
+
+    /// After a miss, the staff shows how to count to the note.
+    private var missedCount: Landmark.Count? {
+        guard isRight == false, let count = Landmark.nearest(to: question.note, in: question.clef, from: landmarks),
+              (1...4).contains(abs(count.steps)) else { return nil }
+        return count
     }
 
     private var name: String { "\(question.note.name(naming))\(question.note.octave)" }
@@ -245,6 +252,9 @@ private struct ScoreStaff: View, Animatable {
     let notes: [ReadNote]
     let range: StaffRange
     let margin: CGFloat
+    /// The way to the last note, shown in place of the melody.
+    let count: Landmark.Count?
+    let naming: Naming
     var position: Double
 
     nonisolated var animatableData: Double {
@@ -267,7 +277,8 @@ private struct ScoreStaff: View, Animatable {
             context.clef(clef, at: margin, grid)
 
             let center = max(size.width * 0.74, clefEnd + grid.space * 2.6)
-            for item in notes.suffix(24).reversed() {
+            if let count { draw(count, to: current.note, clef: clef, from: clefEnd, center: center, grid, in: context, size) }
+            for item in (count == nil ? notes.suffix(24) : notes.suffix(1)).reversed() {
                 // A melody only makes sense in one clef, so older notes in the other one are left out.
                 guard item.clef == clef else { break }
                 let x = center + (Double(item.id) - position) * grid.space * 3.4
@@ -280,6 +291,37 @@ private struct ScoreStaff: View, Animatable {
                 layer.opacity = min(room, 1) * (isCurrent ? 1 - min(abs(Double(item.id) - position), 1) : 0.45)
                 layer.note(item.note, clef: clef, at: x, grid, filled: item.isRight == true,
                            color: isCurrent && item.isRight == true ? Theme.accent : Theme.ink)
+            }
+        }
+    }
+    /// The landmark, a small note for each step, and an arrow from each to the next.
+    private func draw(_ count: Landmark.Count, to note: Note, clef: Clef, from clefEnd: CGFloat, center: CGFloat,
+                      _ grid: StaffGrid, in context: GraphicsContext, _ size: CGSize) {
+        let path = count.path
+        let last = path.count - 1
+        let room = center - clefEnd - grid.space * (note.accidental == 0 ? 1 : 1.6)
+        let gap = min(grid.space * 2.3, room / CGFloat(last))
+        func point(_ index: Int) -> CGPoint {
+            CGPoint(x: center - gap * CGFloat(last - index), y: grid.y(path[index].step(in: clef)))
+        }
+        for index in 0..<last {
+            context.note(path[index], clef: clef, at: point(index).x, grid, filled: true, scale: index == 0 ? 1 : 0.45, color: Theme.accent)
+            context.hop(from: point(index), to: point(index + 1), space: grid.space)
+        }
+        for index in path.indices {
+            let words = index == 0 ? [count.landmark.title, path[0].name(naming)] : [index == last ? note.name(naming) : path[index].name(naming)]
+            let textSize = min(max(grid.space * 0.5, 13), 26)
+            let font = Font.system(size: textSize, weight: index == 0 || index == last ? .bold : .medium, design: .serif)
+            // Below the note, and never off the bottom.
+            let top = min(point(index).y + grid.space * 0.75, size.height - textSize * 1.25 * CGFloat(words.count))
+            for (line, word) in words.enumerated() {
+                let text = context.resolve(Text(notes: word, size: textSize).font(font).foregroundStyle(index == 0 ? Theme.accent : Theme.ink))
+                let box = text.measure(in: size)
+                let middle = CGPoint(x: point(index).x, y: top + textSize * 1.15 * (CGFloat(line) + 0.5))
+                // The staff lines stop behind a name, so it stays easy to read.
+                context.fill(Path(CGRect(x: middle.x - box.width / 2 - 2, y: middle.y - textSize * 0.55, width: box.width + 4, height: textSize * 1.1)),
+                             with: .color(Theme.field))
+                context.draw(text, at: middle)
             }
         }
     }

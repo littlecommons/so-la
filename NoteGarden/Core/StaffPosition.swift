@@ -2,6 +2,9 @@ import Foundation
 
 /// Where a note sits on the five lines. Step 0 is the bottom line, 1 the space above it, 8 the top line.
 extension Note {
+    /// The natural note at this place.
+    init(staffIndex: Int) { self.init(letter: staffIndex % 7, accidental: 0, octave: staffIndex / 7) }
+
     func step(in clef: Clef) -> Int {
         // The bottom line is G2 in bass and E4 in treble.
         staffIndex - (clef == .bass ? 18 : 30)
@@ -48,21 +51,45 @@ extension Note {
 }
 
 extension Landmark {
+    /// Their names, from the lowest up, such as "flag F and cloud C".
+    static func list(_ landmarks: [Landmark], _ naming: Naming) -> String {
+        landmarks.sorted { $0.note.staffIndex < $1.note.staffIndex }.map { $0.label(naming) }.joined(separator: " and ")
+    }
+
+    /// How to count to a note from a landmark. Steps go up, and below zero they go down.
+    struct Count: Equatable {
+        let landmark: Landmark
+        let steps: Int
+
+        /// Such as "two steps up from middle C".
+        func words(_ naming: Naming) -> String {
+            let number = ["no", "one", "two", "three", "four"]
+            let count = number.indices.contains(abs(steps)) ? number[abs(steps)] : "\(abs(steps))"
+            return "\(count) \(abs(steps) == 1 ? "step" : "steps") \(steps > 0 ? "up" : "down") from \(landmark.label(naming))"
+        }
+
+        /// Every place on the way, from the landmark to the note.
+        var path: [Note] {
+            let start = landmark.note.staffIndex
+            return stride(from: start, through: start + steps, by: steps < 0 ? -1 : 1).map(Note.init(staffIndex:))
+        }
+    }
+
+    /// The nearest landmark on this staff. When two are equally near, the lower one, because counting up is easier.
+    static func nearest(to note: Note, in clef: Clef, from landmarks: [Landmark] = allCases) -> Count? {
+        let middle = Landmark.middle.note.staffIndex
+        return landmarks
+            .filter { clef == .bass ? $0.note.staffIndex <= middle : $0.note.staffIndex >= middle }
+            .map { Count(landmark: $0, steps: note.staffIndex - $0.note.staffIndex) }
+            .min { (abs($0.steps), -$0.steps) < (abs($1.steps), -$1.steps) }
+    }
+
     /// Where to start counting from for a note, if a landmark is near enough to help.
     static func hint(for note: Note, in clef: Clef, naming: Naming, from landmarks: [Landmark] = allCases) -> String? {
-        let nearby = landmarks.filter {
-            clef == .bass ? $0.note.staffIndex <= Landmark.middle.note.staffIndex : $0.note.staffIndex >= Landmark.middle.note.staffIndex
-        }
-        guard let landmark = nearby.min(by: {
-            abs($0.note.staffIndex - note.staffIndex) < abs($1.note.staffIndex - note.staffIndex)
-        }) else { return nil }
-        let steps = note.staffIndex - landmark.note.staffIndex
-        switch abs(steps) {
-        case 0: return note.accidental == 0 ? "it’s \(landmark.label(naming)), a landmark" : "where \(landmark.label(naming)) sits"
-        case 1: return "one step \(steps > 0 ? "above" : "below") \(landmark.label(naming))"
-        case 2...4: return "\(["two", "three", "four"][abs(steps) - 2]) steps \(steps > 0 ? "above" : "below") \(landmark.label(naming))"
-        default: return nil
-        }
+        guard let count = nearest(to: note, in: clef, from: landmarks), abs(count.steps) <= 4 else { return nil }
+        if count.steps != 0 { return count.words(naming) }
+        let name = count.landmark.label(naming)
+        return note.accidental == 0 ? "it’s \(name), a landmark" : "where \(name) sits"
     }
 }
 

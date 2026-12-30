@@ -19,6 +19,40 @@ struct Level: Identifiable {
         return Landmark.allCases.filter { met.contains($0.note) }
     }
 
+    /// The landmarks this level teaches. The last levels use the ones already met.
+    var newLandmarks: [Landmark] {
+        let known = id == 1 ? [] : Level.all[id - 2].landmarks
+        return landmarks.filter { !known.contains($0) }
+    }
+
+    /// The notes to show in the lesson, in rows from the lowest up: the level's own, and the landmarks they are
+    /// counted from. The levels that only use landmarks have none.
+    var lesson: [[Note]] {
+        func note(_ index: Int) -> Note { Note(staffIndex: index) }
+        func sign(_ index: Int, _ accidental: Int) -> Note { Note(letter: index % 7, accidental: accidental, octave: index / 7) }
+        switch id {
+        case 8, 12: return []
+        // From one C to the next.
+        case 9: return [(28...35).map(note), (35...42).map(note)]
+        case 10: return [(14...21).map(note), (21...26).map(note)]
+        case 11: return [[sign(31, 1), note(32), sign(34, -1), note(35), sign(35, 1)]]
+        default:
+            let landmarks = notes.compactMap { Landmark.nearest(to: $0, in: clef, from: landmarks)?.landmark.note }
+            return [Set(notes + landmarks).sorted { $0.staffIndex < $1.staffIndex }]
+        }
+    }
+
+    /// Landmarks from earlier levels that come back in this quiz, so they aren't forgotten.
+    var review: [Note] {
+        guard !newLandmarks.isEmpty else { return [] }
+        return landmarks.map(\.note).filter { note in
+            !notes.contains(note) && (clef == .bass ? note.staffIndex <= Landmark.middle.note.staffIndex : note.staffIndex >= Landmark.middle.note.staffIndex)
+        }
+    }
+
+    /// Which questions ask for an earlier landmark, counting from 0. Never more than two, so the pass mark stays fair.
+    var reviewQuestions: [Int] { review.isEmpty ? [] : review.count == 1 ? [4] : [3, 7] }
+
     func title(_ naming: Naming) -> String {
         func name(_ letter: Int) -> String { Note(letter: letter, accidental: 0, octave: 4).name(naming) }
         return switch id {
@@ -37,21 +71,21 @@ struct Level: Identifiable {
         }
     }
 
+    /// Where to find the new landmarks (for one, it goes on from its name), or how to use the ones already met.
     func teaching(_ naming: Naming) -> String {
         func name(_ letter: Int) -> String { Note(letter: letter, accidental: 0, octave: 4).name(naming) }
         return switch id {
-        case 1: "middle \(name(0))4 has a short line of its own below the staff, called a ledger line. each line or space up is the next note: \(name(1))4 is just above it, then \(name(2))4 sits on the bottom line."
-        case 2: "the treble clef curls around \(name(4))4 on the second line from the bottom. count outward to find its neighbors."
-        case 3: "treble \(name(0))5 sits in the third space from the bottom. count upward through the next line and space."
-        case 4: "flag \(name(3))5 is on the top treble line. cloud \(name(0))6 is two ledger lines above it. count every space and line on the way."
-        case 5: "bass \(name(3))3 is on the second line from the top. use it to name nearby notes on the lower staff."
-        case 6: "bass \(name(0))3 is in the second space from the bottom. count up and down from that anchor."
-        case 7: "ground \(name(4))2 is on the bottom bass line. canyon \(name(0))2 is two ledger lines below it."
-        case 8: "find each landmark in its own clef. the same note name can appear in different octaves; use the staff position to orient yourself."
-        case 9: "read every natural note from the bottom treble line up to cloud \(name(0))6. each line or space is one step."
-        case 10: "read every natural note from canyon \(name(0))2 up to the top bass line. use the bass landmarks when you lose your place."
-        case 11: "a ♯ raises a note by one semitone, and a ♭ lowers it by one semitone. name the letter or syllable and the symbol together."
-        default: "use all your landmarks, count through unfamiliar notes, and watch for ♯ and ♭. both clefs can appear."
+        case 1: "has a short line of its own just below the staff, called a ledger line."
+        case 2: "is on the second line from the bottom. the treble clef curls around it."
+        case 3: "is in the third space from the bottom."
+        case 4: "flag \(name(3)) is on the top line, and cloud \(name(0)) is two ledger lines above it."
+        case 5: "is on the fourth line from the bottom, between the two dots of the bass clef."
+        case 6: "is in the second space from the bottom."
+        case 7: "ground \(name(4)) is on the bottom line, and canyon \(name(0)) is two ledger lines below it."
+        case 8: "you have met all nine. this quiz asks only for landmarks, so take your time and know them by heart."
+        case 9, 10: "you know these five. no note on this staff is more than two steps from one of them."
+        case 11: "a ♯ raises a note a little, and a ♭ lowers it. the line or space stays the same, so count as before, then add the sign."
+        default: "nine landmarks, both clefs, ♯ and ♭. find the nearest landmark, count, then add the sign."
         }
     }
 

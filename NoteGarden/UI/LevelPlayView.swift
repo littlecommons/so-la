@@ -18,7 +18,7 @@ struct LevelPlayView: View {
                             openNext: openNext, retry: start, back: back)
             } else if let question = round.exercise.question {
                 ReadingPage(question: question, notes: round.notes,
-                            range: StaffRange(notes: level.notes, clef: level.displayClef), naming: naming, landmarks: level.landmarks,
+                            range: StaffRange(notes: level.notes + level.review, clef: level.displayClef), naming: naming, landmarks: level.landmarks,
                             selected: round.selected, isRight: round.isRight,
                             nextTitle: round.notes.count == level.questionCount ? "see how it went" : "next note",
                             answer: answer, next: next) {
@@ -152,8 +152,9 @@ private struct LevelResult: View {
 
     private var message: String {
         if !passed { return "\(level.passCount) opens the next level. the open notes below are the ones to look at again." }
+        let learned = level.newLandmarks.isEmpty ? "" : "you learned \(level.id == 1 ? "your first landmark" : level.newLandmarks.count == 1 ? "a landmark" : "two landmarks"), \(Landmark.list(level.newLandmarks, naming)). "
         guard let next else { return "that was the last level. you can read the full staff." }
-        return "level \(next.id) is open: \(next.title(naming))."
+        return "\(learned)level \(next.id) is open: \(next.title(naming))."
     }
 
     /// Few notes to a line, so they stay large enough to read.

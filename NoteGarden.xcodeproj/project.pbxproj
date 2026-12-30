@@ -28,6 +28,8 @@
 		0000000000000000000000DB /* UI/Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000077 /* UI/Store.swift */; };
 		0000000000000000000000DC /* UI/Snapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000078 /* UI/Snapshot.swift */; };
 		000000000000000000000202 /* UI/AlsoByLittleCommons.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000203 /* UI/AlsoByLittleCommons.swift */; };
+		000000000000000000000310 /* UI/LandmarkStaff.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000311 /* UI/LandmarkStaff.swift */; };
+		000000000000000000000312 /* UI/NoteOrderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000313 /* UI/NoteOrderView.swift */; };
 		000000000000000000000200 /* UI/LittleCommonsIntro.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000201 /* UI/LittleCommonsIntro.swift */; };
 		0000000000000000000000CD /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000069 /* Assets.xcassets */; };
 		0000000000000000000000DD /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000079 /* PrivacyInfo.xcprivacy */; };
@@ -59,6 +61,8 @@
 		000000000000000000000077 /* UI/Store.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UI/Store.swift; sourceTree = "<group>"; };
 		000000000000000000000078 /* UI/Snapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UI/Snapshot.swift; sourceTree = "<group>"; };
 		000000000000000000000203 /* UI/AlsoByLittleCommons.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UI/AlsoByLittleCommons.swift; sourceTree = "<group>"; };
+		000000000000000000000311 /* UI/LandmarkStaff.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UI/LandmarkStaff.swift; sourceTree = "<group>"; };
+		000000000000000000000313 /* UI/NoteOrderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UI/NoteOrderView.swift; sourceTree = "<group>"; };
 		000000000000000000000201 /* UI/LittleCommonsIntro.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UI/LittleCommonsIntro.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -106,6 +110,8 @@
 				000000000000000000000077 /* UI/Store.swift */,
 				000000000000000000000078 /* UI/Snapshot.swift */,
 				000000000000000000000203 /* UI/AlsoByLittleCommons.swift */,
+				000000000000000000000311 /* UI/LandmarkStaff.swift */,
+				000000000000000000000313 /* UI/NoteOrderView.swift */,
 				000000000000000000000201 /* UI/LittleCommonsIntro.swift */,
 				000000000000000000000069 /* Assets.xcassets */,
 				000000000000000000000079 /* PrivacyInfo.xcprivacy */,
@@ -211,6 +217,8 @@
 				0000000000000000000000DB /* UI/Store.swift in Sources */,
 				0000000000000000000000DC /* UI/Snapshot.swift in Sources */,
 				000000000000000000000202 /* UI/AlsoByLittleCommons.swift in Sources */,
+				000000000000000000000310 /* UI/LandmarkStaff.swift in Sources */,
+				000000000000000000000312 /* UI/NoteOrderView.swift in Sources */,
 				000000000000000000000200 /* UI/LittleCommonsIntro.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

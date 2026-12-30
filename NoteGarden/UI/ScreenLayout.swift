@@ -14,6 +14,7 @@ struct ScreenLayout {
     let size: CGSize
     /// A phone on its side.
     let isShort: Bool
+    private let isLargeText: Bool
     /// A half-open fold running side to side. The staff goes above it and the answers below.
     let foldDown: ClosedRange<CGFloat>?
     /// A half-open fold running top to bottom, like the middle of a book.
@@ -21,6 +22,7 @@ struct ScreenLayout {
 
     init(_ screen: GeometryProxy, isLargeText: Bool) {
         size = screen.size
+        self.isLargeText = isLargeText
         // At the largest text sizes everything scrolls in one column instead.
         let fold = isLargeText ? nil : Self.fold(in: screen)
         if let fold, fold.height > fold.width {
@@ -36,6 +38,8 @@ struct ScreenLayout {
 
     /// Room for four answers in one row.
     var isWide: Bool { size.width >= 600 }
+    /// Staffs on a page to read are larger on an iPad, and smaller on a short phone, where they would run past the button.
+    var staffScale: CGFloat { size.width >= 700 && size.height >= 900 ? 1.4 : size.height < 640 && !isLargeText ? 0.8 : 1 }
     var margin: CGFloat { size.width >= 700 ? min(size.width * 0.08, 96) : 24 }
 
     /// The width of the second of two parts, when the first has `share` of it.
@@ -82,7 +86,12 @@ struct TwoParts<First: View, Second: View>: View {
     }
 }
 
-/// A page to read, which scrolls. On a screen folded like a book it becomes two pages, one on each side of the fold.
+extension EnvironmentValues {
+    /// How large to draw the staffs on a page to read. Their words never get smaller.
+    @Entry var staffScale: CGFloat = 1
+}
+
+/// A page to read, which scrolls. On a screen folded like a book, or a phone on its side, it becomes two pages next to each other.
 struct Spread<First: View, Second: View, Foot: View>: View {
     let spacing: CGFloat
     @ViewBuilder let first: First
@@ -93,14 +102,22 @@ struct Spread<First: View, Second: View, Foot: View>: View {
 
     var body: some View {
         GeometryReader { screen in
-            if let fold = ScreenLayout(screen, isLargeText: typeSize.isAccessibilitySize).foldAcross {
+            let layout = ScreenLayout(screen, isLargeText: typeSize.isAccessibilitySize)
+            if let fold = layout.foldAcross {
                 HStack(spacing: 0) {
                     page { first }.frame(width: fold.lowerBound)
                     Color.clear.frame(width: fold.upperBound - fold.lowerBound)
                     page { second }.safeAreaInset(edge: .bottom, spacing: 0) { foot }
                 }
+            } else if layout.style == .beside {
+                // A phone on its side is too short for one above the other.
+                HStack(spacing: 0) {
+                    page { first }.safeAreaInset(edge: .bottom, spacing: 0) { foot }.frame(width: screen.size.width * 0.46)
+                    page { second }
+                }
             } else {
                 page { first; second }.safeAreaInset(edge: .bottom, spacing: 0) { foot }
+                    .environment(\.staffScale, layout.staffScale)
             }
         }
     }

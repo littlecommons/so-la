@@ -225,11 +225,11 @@ func hintsCountFromTheNearestLandmark() {
     func hint(_ letter: Int, _ octave: Int, _ accidental: Int, _ clef: Clef) -> String? {
         Landmark.hint(for: Note(letter: letter, accidental: accidental, octave: octave), in: clef, naming: .letters)
     }
-    expect(hint(1, 4, 0, .treble) == "one step above middle C")
+    expect(hint(1, 4, 0, .treble) == "one step up from middle C")
     expect(hint(4, 4, 0, .treble) == "it’s treble G, a landmark")
     expect(hint(4, 4, 1, .treble) == "where treble G sits")
-    expect(hint(1, 2, 0, .bass) == "one step above canyon C")
-    expect(hint(3, 1, 0, .bass) == "four steps below canyon C")
+    expect(hint(1, 2, 0, .bass) == "one step up from canyon C")
+    expect(hint(3, 1, 0, .bass) == "four steps down from canyon C")
     expect(hint(0, 1, 0, .bass) == nil)
     expect(hint(0, 4, 0, .bass) == "it’s middle C, a landmark")
 
@@ -238,10 +238,60 @@ func hintsCountFromTheNearestLandmark() {
     expect(levels[0].landmarks == [.middle] && levels[1].landmarks == [.trebleG, .middle])
     expect(levels[6].landmarks == Landmark.allCases && levels[11].landmarks == Landmark.allCases)
     let e = Note(letter: 2, accidental: 0, octave: 4)
-    expect(Landmark.hint(for: e, in: .treble, naming: .letters, from: levels[0].landmarks) == "two steps above middle C")
+    expect(Landmark.hint(for: e, in: .treble, naming: .letters, from: levels[0].landmarks) == "two steps up from middle C")
     for level in levels.prefix(8) {
         for note in level.notes {
             expect(Landmark.hint(for: note, in: level.displayClef(for: note), naming: .letters, from: level.landmarks) != nil)
+        }
+    }
+}
+
+func lessonsBuildUpLandmarkByLandmark() {
+    let levels = Level.all
+    expect(levels.prefix(7).map(\.newLandmarks) == [[.middle], [.trebleG], [.trebleC], [.cloud, .flag], [.bassF], [.bassC], [.ground, .canyon]])
+    expect(levels.dropFirst(7).allSatisfy(\.newLandmarks.isEmpty))
+    expect(Landmark.list([.cloud, .flag], .solfege) == "flag Fa and cloud Do")
+    // Every new note is counted from a landmark in its own lesson, a few steps away at most.
+    for level in levels.prefix(7) {
+        for note in level.notes {
+            let count = Landmark.nearest(to: note, in: level.clef, from: level.landmarks)!
+            expect(abs(count.steps) <= 2 && level.lesson[0].contains(count.landmark.note))
+            expect(count.path.first == count.landmark.note && count.path.last == note && count.path.count == abs(count.steps) + 1)
+        }
+    }
+    // Level 6 also counts from the landmark before it, so its lesson shows that one too.
+    expect(levels[5].lesson[0].count == levels[5].notes.count + 1 && levels[1].lesson == [levels[1].notes])
+    // The lessons for a whole staff say that no note is more than two steps from a landmark, and show every one.
+    for level in levels[8...9] {
+        expect(level.notes.allSatisfy { abs(Landmark.nearest(to: $0, in: level.clef)!.steps) <= 2 })
+        expect(Set(level.notes).isSubset(of: Set(level.lesson.joined())))
+    }
+    expect(levels[10].lesson[0].filter { $0.accidental != 0 }.allSatisfy(levels[10].notes.contains))
+    // Between two landmarks, it counts up from the lower one.
+    let e = Landmark.nearest(to: Note(letter: 2, accidental: 0, octave: 4), in: .treble)!
+    expect(e.landmark == .middle && e.steps == 2 && e.path.map { $0.name(.solfege) } == ["Do", "Re", "Mi"])
+    let down = Landmark.nearest(to: Note(letter: 6, accidental: -1, octave: 4), in: .treble)!
+    expect(down.landmark == .trebleC && down.words(.letters) == "one step down from treble C")
+}
+
+func earlierLandmarksComeBack() {
+    let levels = Level.all
+    expect(levels.map(\.review.count) == [0, 1, 2, 3, 1, 2, 3, 0, 0, 0, 0, 0])
+    for level in levels {
+        // Someone who knows only the new notes can still pass.
+        expect(level.reviewQuestions.count <= level.questionCount - level.passCount)
+        for _ in 0..<20 {
+            var round = Round()
+            for _ in 0..<level.questionCount {
+                round.ask(level)
+                let question = round.exercise.question!
+                expect(question.clef == level.displayClef(for: question.note) && question.choices.contains(question.note))
+                expect(Set(question.choices.map(\.answerID)).count == question.choices.count && question.choices.count >= 3)
+                _ = round.answer("wrong", selected: nil, naming: .letters)
+            }
+            let earlier = round.notes.map(\.note).enumerated().filter { !level.notes.contains($0.element) }
+            expect(earlier.map(\.offset) == level.reviewQuestions && Set(earlier.map(\.element)).count == earlier.count)
+            expect(earlier.allSatisfy { level.review.contains($0.element) })
         }
     }
 }
@@ -297,8 +347,10 @@ struct CoreChecks {
         levelQuestionsMatchTheCurriculum()
         positionsAreDescribedWithoutNamingTheNote()
         hintsCountFromTheNearestLandmark()
+        lessonsBuildUpLandmarkByLandmark()
+        earlierLandmarksComeBack()
         roundsKeepTheNotesTheyAsked()
         try savedDataFromTheFirstVersionStillLoads()
-        print("Passed all 16 core checks (including 100 randomized questions and every level).")
+        print("Passed all 18 core checks (including 100 randomized questions and every level).")
     }
 }

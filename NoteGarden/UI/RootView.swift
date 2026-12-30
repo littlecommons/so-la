@@ -1,7 +1,7 @@
 import SwiftUI
 
 enum Route: Hashable {
-    case levels, intro(Int), play(Int), freePlay, stats, help
+    case levels, order, intro(Int), notes(Int), play(Int), freePlay, stats, help
 }
 
 struct RootView: View {
@@ -16,8 +16,14 @@ struct RootView: View {
                 .navigationTitle(appName)
                 .navigationDestination(for: Route.self) { route in
                     switch route {
-                    case .levels: LevelsView(store: store) { path.append(.intro($0)) }
-                    case .intro(let id): LevelIntroView(level: Level.all[id - 1], store: store) { path.append(.play(id)) }
+                    case .levels: LevelsView(store: store) { path.append(lesson($0)) }
+                    case .order: NoteOrderView(naming: store.settings.naming) { path.append(.intro(1)) }
+                    case .intro(let id):
+                        let level = Level.all[id - 1]
+                        LevelIntroView(level: level, store: store, page: .landmarks) {
+                            path.append(level.hasNotesPage ? .notes(id) : .play(id))
+                        }
+                    case .notes(let id): LevelIntroView(level: Level.all[id - 1], store: store, page: .notes) { path.append(.play(id)) }
                     case .play(let id):
                         LevelPlayView(level: Level.all[id - 1], store: store) { path = [.levels, .intro(id + 1)] }
                             back: { path.removeLast() }
@@ -34,6 +40,11 @@ struct RootView: View {
         #if DEBUG
         .task { Snapshot.apply(store: store, path: &path, showsSettings: &showsSettings) }
         #endif
+    }
+
+    /// Level 1 begins with the order of the names. Once it is done, that page stays in help.
+    private func lesson(_ id: Int) -> Route {
+        id == 1 && !store.progress.isComplete(Level.all[0]) ? .order : .intro(id)
     }
 
     private var menu: [HomeMenu.Item] {
@@ -60,7 +71,7 @@ struct RootView: View {
             return .init(title: "read some notes", detail: "all \(Level.all.count) levels are done") { path.append(.freePlay) }
         }
         return .init(title: level.id == 1 ? "start with level 1" : "continue with level \(level.id)",
-                     detail: level.title(store.settings.naming)) { path = [.levels, .intro(level.id)] }
+                     detail: level.title(store.settings.naming)) { path = [.levels, lesson(level.id)] }
     }
 }
 

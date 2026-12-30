@@ -2,7 +2,7 @@
 
 Learn to read sheet music. A small app for iPhone, iPhone Duo and iPad by [little commons](https://littlecommons.org), built with SwiftUI. No dependencies, accounts, ads or tracking, and no network access. Links in settings open in the browser.
 
-The main menu is a line of music: levels, free play, stats and help sit under its four notes like the words of a song. The 12 levels go from middle C through both clefs, the full range of natural notes, sharps and flats, to a mixed final quiz. Every level introduces its notes before the quiz. 8 of 10 (12 of 15 in the last level) opens the next one. Free play is practice you set up yourself. Stats keep lifetime accuracy, the longest run of right answers, sessions, results per clef and level progress. Help shows nine landmark notes, from cloud C to canyon C. Everything is saved on the device.
+The main menu is a line of music: levels, free play, stats and help sit under its four notes like the words of a song. The 12 levels go from middle C through both clefs, the full range of natural notes, sharps and flats, to a mixed final quiz. Level 1 begins with the order of the note names. Every lesson shows the landmarks learned so far and the new one, then counts the new notes from it in steps. After a wrong answer the staff shows the same count, and earlier landmarks come back in later quizzes. 8 of 10 (12 of 15 in the last level) opens the next one. Free play is practice you set up yourself. Stats keep lifetime accuracy, the longest run of right answers, sessions, results per clef and level progress. Help shows nine landmark notes, from cloud C to canyon C. Everything is saved on the device.
 
 ## Run it
 
@@ -44,7 +44,7 @@ Debug builds can open a screen straight away, for pictures:
 xcrun simctl launch booted com.matiasmoran.sola -skip-intro -screen play -level 4
 ```
 
-The screens are `levels`, `intro`, `play`, `free`, `stats`, `help` and `settings`. Adding `-done 3` replaces the saved progress with made-up progress. Adding `-naming solfege` or `-naming letters` sets the note names.
+The screens are `levels`, `order`, `intro`, `notes`, `play`, `free`, `stats`, `help` and `settings`. Adding `-done 3` replaces the saved progress with made-up progress. Adding `-naming solfege` or `-naming letters` sets the note names.
 
 The app icon is drawn by `swift Scripts/GenerateIcon.swift`.
 

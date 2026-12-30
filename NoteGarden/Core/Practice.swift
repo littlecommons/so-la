@@ -209,10 +209,12 @@ struct Exercise {
     }
 
     mutating func next(notes: [Note], clef preferredClef: Clef, randomOrder: Bool = true,
-                       mixedClefByRegister: Bool = false) {
+                       mixedClefByRegister: Bool = false, asking chosen: Note? = nil) {
         guard !notes.isEmpty else { question = nil; return }
         let note: Note
-        if randomOrder {
+        if let chosen {
+            note = chosen
+        } else if randomOrder {
             let alternatives = notes.filter { $0 != question?.note }
             note = (alternatives.isEmpty ? notes : alternatives).randomElement()!
         } else {

@@ -20,8 +20,10 @@ import Foundation
         }
         switch screen {
         case "levels": path = [.levels]
+        case "order": path = [.levels, .order]
         case "intro": path = [.levels, .intro(level)]
-        case "play": path = [.levels, .intro(level), .play(level)]
+        case "notes": path = [.levels, .intro(level), .notes(level)]
+        case "play": path = [.levels, .intro(level)] + (Level.all[level - 1].hasNotesPage ? [.notes(level)] : []) + [.play(level)]
         case "free": path = [.freePlay]
         case "stats": path = [.stats]
         case "help": path = [.help]

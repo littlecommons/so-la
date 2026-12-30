@@ -46,7 +46,11 @@ struct PracticeView: View {
     private var range: StaffRange {
         let clefs: [Clef] = settings.clef == .both ? [.treble, .bass] : [settings.clef]
         // Both clefs share one size, so the staff holds still when the clef changes.
-        return clefs.map { clef in StaffRange(notes: settings.notes) { _ in clef } }
+        return clefs.map { clef in
+            // With room for the landmarks a missed note is counted from.
+            let landmarks = settings.notes.compactMap { Landmark.nearest(to: $0, in: clef) }.filter { abs($0.steps) <= 4 }.map(\.landmark.note)
+            return StaffRange(notes: settings.notes + landmarks) { _ in clef }
+        }
             .reduce(into: StaffRange()) {
                 $0.lowest = min($0.lowest, $1.lowest)
                 $0.highest = max($0.highest, $1.highest)
