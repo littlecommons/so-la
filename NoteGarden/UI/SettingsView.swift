@@ -84,7 +84,7 @@ struct SettingsView: View {
 
                     Section {
                         HStack(spacing: 20) {
-                            RoundLink(title: "contact", image: "envelope", address: "mailto:sola@littlecommons.org", hint: "writes an email")
+                            RoundLink(title: "contact", image: "envelope", address: "mailto:hello@littlecommons.org?subject=so%20la", hint: "writes an email")
                             RoundLink(title: "source code", image: "chevron.left.forwardslash.chevron.right", address: "https://github.com/littlecommons/so-la", hint: "opens the browser")
                             RoundLink(title: "privacy policy", image: "hand.raised", address: "https://littlecommons.org/so-la/privacy", hint: "opens the browser")
                         }
