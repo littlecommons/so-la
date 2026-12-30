@@ -112,22 +112,23 @@ private struct LevelResult: View {
                         choices(isShort: layout.isShort)
                     }
                 } second: {
-                    page { melody(margin: 24, height: layout.isShort ? 112 : 150) }
+                    page { melody(margin: 24, width: layout.controlsWidth(share: 0.46), room: layout.isShort ? 224 : 400) }
                 }
             } else if typeSize.isAccessibilitySize {
                 // The choices would leave no room to read, so they come at the end.
-                page { score(margin: layout.margin); melody(margin: layout.margin); choices() }
+                page { score(margin: layout.margin); melody(margin: layout.margin, width: screen.size.width, room: 400); choices() }
             } else {
-                // Shorter staffs when that keeps both of them above the buttons.
-                let staff = min(max((screen.size.height - 415) / 2, 96), 150)
                 TwoParts(layout: layout) {
                     page {
                         score(margin: layout.margin)
-                        if layout.foldDown == nil { melody(margin: layout.margin, height: staff) }
+                        if layout.foldDown == nil {
+                            // What the text and the buttons leave, so the staffs stay above them.
+                            melody(margin: layout.margin, width: screen.size.width, room: screen.size.height - 415)
+                        }
                     }
                 } second: {
                     VStack(spacing: 0) {
-                        if layout.foldDown != nil { page { melody(margin: layout.margin, height: 100) } }
+                        if layout.foldDown != nil { page { melody(margin: layout.margin, width: screen.size.width, room: 200) } }
                         choices()
                     }
                 }
@@ -159,14 +160,14 @@ private struct LevelResult: View {
         .padding(.horizontal, margin)
     }
 
-    private func melody(margin: CGFloat, height: CGFloat = 150) -> some View {
-        VStack(alignment: .leading, spacing: 10) {
+    /// `room` is the height to share between the staffs.
+    private func melody(margin: CGFloat, width: CGFloat, room: CGFloat) -> some View {
+        let (lines, height) = lines(margin: margin, width: width, room: room)
+        return VStack(alignment: .leading, spacing: 10) {
             Text("the melody you read").font(.subheadline).foregroundStyle(Theme.fieldSoft)
                 .padding(.horizontal, margin)
             ForEach(lines.indices, id: \.self) { index in
-                StaffLine(notes: lines[index].map(\.note), clef: level.displayClef,
-                          marks: lines[index].map { $0.isRight == true }, margin: margin)
-                    .frame(height: height)
+                lines[index].frame(height: height)
             }
         }
         .accessibilityElement(children: .ignore)
@@ -209,16 +210,24 @@ private struct LevelResult: View {
     }
 
     private var message: String {
-        if !passed { return "\(level.passCount) opens the next level. the open notes are the ones to look at again." }
+        if !passed { return "\(level.passCount) \(next == nil ? "is enough to pass" : "opens the next level"). the open notes are the ones to look at again." }
         let learned = level.newLandmarks.isEmpty ? "" : "you learned \(level.id == 1 ? "your first landmark" : level.newLandmarks.count == 1 ? "a landmark" : "two landmarks"), \(Landmark.list(level.newLandmarks, naming)). "
         guard let next else { return "that was the last level. you can read the full staff." }
         return "\(learned)level \(next.id) is open: \(next.title(naming))."
     }
 
-    /// Few notes to a line, so they stay large enough to read.
-    private var lines: [[ReadNote]] {
-        let half = notes.count > 10 ? 8 : 5
-        return stride(from: 0, to: notes.count, by: half).map { Array(notes[$0..<min($0 + half, notes.count)]) }
+    /// Two lines, or more when the notes would touch: with both clefs, each change of clef takes room too.
+    private func lines(margin: CGFloat, width: CGFloat, room: CGFloat) -> (lines: [StaffLine], height: CGFloat) {
+        var count = 2
+        while true {
+            let height = min(max(room / CGFloat(count), 76), 150)
+            let lines = (0..<count).map { index in
+                let part = notes[notes.count * index / count..<notes.count * (index + 1) / count]
+                return StaffLine(notes: part.map(\.note), clef: level.displayClef, marks: part.map { $0.isRight == true }, margin: margin)
+            }
+            if count >= notes.count || lines.allSatisfy({ $0.fits(CGSize(width: width, height: height)) }) { return (lines, height) }
+            count += 1
+        }
     }
 
     private var spokenMelody: String {

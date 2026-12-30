@@ -132,6 +132,19 @@ struct StaffLine: View {
     var largest: CGFloat = 18
     var color = Theme.ink
 
+    /// The room for a run's clef, in spaces between lines. A sharp or flat right after it needs a little more.
+    private static func clefRoom(_ run: Run) -> CGFloat { run.notes.first?.accidental == 0 ? 3.4 : 4.4 }
+
+    /// Whether the notes have room side by side, with their signs and every new clef.
+    func fits(_ size: CGSize) -> Bool {
+        let runs = runs
+        let signs = notes.filter { $0.accidental != 0 }.map { $0.accidental == 1 ? MusicSign.sharp.width : MusicSign.flat.width }
+        // Two notes with ledger lines, or one with a sign beside another.
+        let least = max(Notehead.ratio * 1.7, (signs.max() ?? 0) + 0.3 + Notehead.ratio) + 0.2
+        let needed = runs.map(Self.clefRoom).reduce(0, +) + least * CGFloat(notes.count)
+        return needed * grid(runs, height: size.height).space <= size.width - margin * 2
+    }
+
     private typealias Run = (clef: Clef, notes: [Note])
 
     /// Where the clef changes, a new one is drawn, so each run of notes shares a staff.
@@ -157,13 +170,13 @@ struct StaffLine: View {
         let runs = runs
         Canvas { context, size in
             let grid = grid(runs, height: size.height)
-            let clefRoom = grid.space * 3.4
-            let gap = (size.width - margin * 2 - clefRoom * CGFloat(runs.count)) / CGFloat(max(notes.count, 1))
+            let clefs = runs.map(Self.clefRoom).reduce(0, +) * grid.space
+            let gap = (size.width - margin * 2 - clefs) / CGFloat(max(notes.count, 1))
             var x = margin
             var index = 0
             for run in runs {
                 context.clef(run.clef, at: x + grid.space * 0.3, grid, color: color)
-                x += clefRoom
+                x += Self.clefRoom(run) * grid.space
                 for note in run.notes {
                     context.note(note, clef: run.clef, at: x + gap / 2, grid, filled: marks.indices.contains(index) ? marks[index] : true, color: color)
                     x += gap
