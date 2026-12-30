@@ -22,6 +22,8 @@ struct HomeMenu: View {
     let next: Next
     let openSettings: () -> Void
     @Environment(\.dynamicTypeSize) private var typeSize
+    /// How wide the button is on a phone on its side, where it shares its row.
+    @ScaledMetric(relativeTo: .title3) private var shortButton = 320
 
     var body: some View {
         GeometryReader { screen in
@@ -33,8 +35,9 @@ struct HomeMenu: View {
                         header(layout)
                         Spacer(minLength: 20)
                         nextButton(isShort: false)
+                        MadeBy().padding(.top, 22)
                     }
-                    .padding(.bottom, 24)
+                    .padding(.bottom, 8)
                     .frame(width: fold.lowerBound)
                     Color.clear.frame(width: fold.upperBound - fold.lowerBound)
                     staff(CGSize(width: layout.size.width - fold.upperBound, height: layout.size.height),
@@ -45,7 +48,8 @@ struct HomeMenu: View {
                 VStack(spacing: 0) {
                     header(layout).frame(height: fold.lowerBound, alignment: .top)
                     Color.clear.frame(height: fold.upperBound - fold.lowerBound)
-                    music(layout, height: layout.size.height - fold.upperBound, screen)
+                    music(layout, height: layout.size.height - fold.upperBound - MadeBy.room, screen)
+                    MadeBy()
                 }
             } else {
                 ViewThatFits(in: .vertical) {
@@ -62,7 +66,8 @@ struct HomeMenu: View {
     private func page(_ layout: ScreenLayout, _ screen: GeometryProxy) -> some View {
         VStack(spacing: 0) {
             header(layout)
-            music(layout, height: layout.size.height - (layout.isShort ? 64 : 130), screen)
+            music(layout, height: layout.size.height - (layout.isShort ? 64 : 130 + MadeBy.room), screen)
+            if !layout.isShort { MadeBy() }
         }
     }
 
@@ -73,8 +78,17 @@ struct HomeMenu: View {
                   layout, beyond: (screen.safeAreaInsets.leading, screen.safeAreaInsets.trailing))
             Spacer(minLength: layout.isShort ? 4 : 16)
             nextButton(isShort: layout.isShort)
+                .frame(maxWidth: .infinity)
+                .overlay(alignment: .leading) {
+                    // A phone on its side has no height to spare, but there is room beside the button.
+                    if layout.isShort {
+                        ViewThatFits(in: .horizontal) { MadeBy(); MadeBy(isBirdOnly: true) }
+                            .padding(.leading, layout.margin)
+                            .frame(width: max((layout.size.width - min(shortButton, 420)) / 2 - 8, 0), alignment: .leading)
+                    }
+                }
         }
-        .padding(.bottom, layout.isShort ? 4 : min(layout.size.height * 0.03, 40))
+        .padding(.bottom, layout.isShort ? 4 : min(layout.size.height * 0.025, 32))
     }
 
     private func staff(_ size: CGSize, _ layout: ScreenLayout, beyond: (CGFloat, CGFloat)) -> some View {
@@ -92,6 +106,7 @@ struct HomeMenu: View {
         VStack(spacing: 8) {
             Button(action: next.open) { Text(next.title) }
                 .buttonStyle(MainButtonStyle())
+                .frame(maxWidth: isShort ? min(shortButton, 420) : nil)
                 .accessibilityLabel("\(next.title), \(next.detail)")
             if !isShort { Text(next.detail).foregroundStyle(Theme.fieldSoft).accessibilityHidden(true) }
         }
@@ -128,6 +143,29 @@ struct HomeMenu: View {
         .padding(.leading, layout.margin)
         .padding(.trailing, layout.margin - 10)
         .padding(.top, layout.isShort ? 2 : 12)
+    }
+}
+
+/// Who makes the app, quietly at the bottom.
+private struct MadeBy: View {
+    /// About how much height it takes.
+    static let room: CGFloat = 32
+    var isBirdOnly = false
+    @ScaledMetric(relativeTo: .footnote) private var bird = 13
+
+    var body: some View {
+        HStack(spacing: 7) {
+            LittleCommonsBird()
+                .stroke(style: StrokeStyle(lineWidth: bird * LittleCommonsBird.line, lineCap: .round, lineJoin: .round))
+                .frame(width: bird * LittleCommonsBird.aspect, height: bird)
+            if !isBirdOnly { Text("by little commons").font(.footnote).lineLimit(1).fixedSize() }
+        }
+        .foregroundStyle(Theme.fieldSoft)
+        .padding(.vertical, 8)
+        // A signature, so it stays small and leaves the room to the menu.
+        .dynamicTypeSize(...DynamicTypeSize.xxLarge)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("by little commons")
     }
 }
 
