@@ -14,6 +14,8 @@ struct SiblingApp: Identifiable {
 
     static let all = [
         SiblingApp(name: "demora", about: "makes changes to your screen-time rules wait", page: "demora", logo: "logo-demora", isRounded: true),
+        SiblingApp(name: "roce", about: "a racing game where the walls make you faster", page: "roce", logo: "logo-roce"),
+        SiblingApp(name: "ladera", about: "a coffee guide to follow while you pour", page: "ladera", logo: "logo-ladera"),
         SiblingApp(name: "dian", about: "a paper-like journal for your days", page: "dian", logo: "logo-dian", isRounded: true),
         SiblingApp(name: "abcdash", about: "how fast can you type the alphabet?", page: "abcdash", logo: "logo-abcdash"),
         SiblingApp(name: "dot remote", about: "your coffee scale on one calm screen", page: "dot-remote", logo: "logo-dot-remote"),
