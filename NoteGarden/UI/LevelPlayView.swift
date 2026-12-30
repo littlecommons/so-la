@@ -5,6 +5,7 @@ struct LevelPlayView: View {
     let store: Store
     let openNext: () -> Void
     let back: () -> Void
+    let openMenu: () -> Void
     @State private var round = Round()
     @State private var isFinished = false
 
@@ -15,7 +16,7 @@ struct LevelPlayView: View {
         Group {
             if isFinished {
                 LevelResult(level: level, notes: round.notes, correct: correct, naming: naming,
-                            openNext: openNext, retry: start, back: back)
+                            openNext: openNext, retry: start, back: back, openMenu: openMenu)
             } else if let question = round.exercise.question {
                 ReadingPage(question: question, notes: round.notes,
                             range: StaffRange(notes: level.notes + level.review, clef: level.displayClef), naming: naming, landmarks: level.landmarks,
@@ -95,6 +96,7 @@ private struct LevelResult: View {
     let openNext: () -> Void
     let retry: () -> Void
     let back: () -> Void
+    let openMenu: () -> Void
     @Environment(\.dynamicTypeSize) private var typeSize
 
     private var passed: Bool { correct >= level.passCount }
@@ -103,55 +105,111 @@ private struct LevelResult: View {
     var body: some View {
         GeometryReader { screen in
             let layout = ScreenLayout(screen, isLargeText: typeSize.isAccessibilitySize)
-            ScrollView {
-                VStack(alignment: .leading, spacing: 32) {
-                    VStack(alignment: .leading, spacing: 6) {
-                        Text("\(correct) of \(level.questionCount)")
-                            .font(.system(size: 64, weight: .medium, design: .serif)).tracking(-1.5)
-                            .accessibilityLabel("\(correct) of \(level.questionCount) right")
-                            .accessibilityAddTraits(.isHeader)
-                        Text(message).font(.title3).foregroundStyle(Theme.fieldSoft)
+            if layout.style == .beside {
+                TwoParts(layout: layout, share: 0.46) {
+                    VStack(spacing: 0) {
+                        page { score(margin: 24) }
+                        choices(isShort: layout.isShort)
                     }
-                    .padding(.horizontal, layout.margin)
-
-                    VStack(alignment: .leading, spacing: 10) {
-                        Text("the melody you read").font(.subheadline).foregroundStyle(Theme.fieldSoft)
-                            .padding(.horizontal, layout.margin)
-                        ForEach(lines.indices, id: \.self) { index in
-                            StaffLine(notes: lines[index].map(\.note), clef: level.displayClef,
-                                      marks: lines[index].map { $0.isRight == true }, margin: layout.margin)
-                                .frame(height: 150)
-                        }
-                    }
-                    .accessibilityElement(children: .ignore)
-                    .accessibilityLabel(spokenMelody)
-
-                    VStack(spacing: 14) {
-                        if passed, next != nil {
-                            Button("next level", action: openNext).buttonStyle(MainButtonStyle())
-                        } else if !passed {
-                            Button("try again", action: retry).buttonStyle(MainButtonStyle())
-                        }
-                        Button("back to the lesson", action: back)
-                            .font(.body.weight(.medium)).foregroundStyle(Theme.accent)
-                            .frame(minHeight: 44)
-                    }
-                    .buttonStyle(.plain)
-                    .frame(maxWidth: .infinity)
-                    .padding(.horizontal, layout.margin)
+                } second: {
+                    page { melody(margin: 24, height: layout.isShort ? 112 : 150) }
                 }
-                .padding(.vertical, 24)
-                .frame(minHeight: screen.size.height, alignment: .center)
+            } else if typeSize.isAccessibilitySize {
+                // The choices would leave no room to read, so they come at the end.
+                page { score(margin: layout.margin); melody(margin: layout.margin); choices() }
+            } else {
+                // Shorter staffs when that keeps both of them above the buttons.
+                let staff = min(max((screen.size.height - 415) / 2, 96), 150)
+                TwoParts(layout: layout) {
+                    page {
+                        score(margin: layout.margin)
+                        if layout.foldDown == nil { melody(margin: layout.margin, height: staff) }
+                    }
+                } second: {
+                    VStack(spacing: 0) {
+                        if layout.foldDown != nil { page { melody(margin: layout.margin, height: 100) } }
+                        choices()
+                    }
+                }
             }
-            .scrollBounceBehavior(.basedOnSize)
         }
         .foregroundStyle(Theme.ink)
         .fontDesign(.serif)
         .background(Theme.field.ignoresSafeArea())
     }
 
+    /// In the middle when there is room, and scrolling when there isn't.
+    private func page(@ViewBuilder _ content: () -> some View) -> some View {
+        let content = VStack(alignment: .leading, spacing: 32, content: content).padding(.vertical, 16)
+        return GeometryReader { space in
+            ScrollView { content.frame(minHeight: space.size.height) }
+                .scrollBounceBehavior(.basedOnSize)
+        }
+    }
+
+    private func score(margin: CGFloat) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text("\(correct) of \(level.questionCount)")
+                .font(.system(size: 64, weight: .medium, design: .serif)).tracking(-1.5)
+                .accessibilityLabel("\(correct) of \(level.questionCount) right")
+                .accessibilityAddTraits(.isHeader)
+            Text(message).font(.title3).foregroundStyle(Theme.fieldSoft)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal, margin)
+    }
+
+    private func melody(margin: CGFloat, height: CGFloat = 150) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("the melody you read").font(.subheadline).foregroundStyle(Theme.fieldSoft)
+                .padding(.horizontal, margin)
+            ForEach(lines.indices, id: \.self) { index in
+                StaffLine(notes: lines[index].map(\.note), clef: level.displayClef,
+                          marks: lines[index].map { $0.isRight == true }, margin: margin)
+                    .frame(height: height)
+            }
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(spokenMelody)
+    }
+
+    /// What to do next, always in reach. The lesson is offered when it would help: after a level that wasn't passed.
+    private func choices(isShort: Bool = false) -> some View {
+        // On a phone on its side the quiet ones share a row, to leave the text its room.
+        VStack(spacing: isShort ? 4 : 10) {
+            if !passed {
+                Button("try again", action: retry).buttonStyle(MainButtonStyle())
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: isShort ? 12 : 24) { lessonButton; menuButton }
+                    VStack(spacing: 0) { lessonButton; menuButton }
+                }
+            } else if next != nil {
+                Button("next level", action: openNext).buttonStyle(MainButtonStyle())
+                menuButton
+            } else {
+                Button("back to the menu", action: openMenu).buttonStyle(MainButtonStyle())
+            }
+        }
+        .buttonStyle(.plain)
+        .font((isShort ? Font.subheadline : .body).weight(.medium))
+        .multilineTextAlignment(.center)
+        .frame(maxWidth: .infinity)
+        .padding(.horizontal, isShort ? 20 : 24).padding(.top, 8).padding(.bottom, isShort ? 0 : 10)
+    }
+
+    private var lessonButton: some View { quiet("back to the lesson", action: back) }
+    private var menuButton: some View { quiet("back to the menu", action: openMenu) }
+
+    private func quiet(_ title: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text(title).foregroundStyle(Theme.accent)
+                .frame(minHeight: 44)
+                .contentShape(Rectangle())
+        }
+    }
+
     private var message: String {
-        if !passed { return "\(level.passCount) opens the next level. the open notes below are the ones to look at again." }
+        if !passed { return "\(level.passCount) opens the next level. the open notes are the ones to look at again." }
         let learned = level.newLandmarks.isEmpty ? "" : "you learned \(level.id == 1 ? "your first landmark" : level.newLandmarks.count == 1 ? "a landmark" : "two landmarks"), \(Landmark.list(level.newLandmarks, naming)). "
         guard let next else { return "that was the last level. you can read the full staff." }
         return "\(learned)level \(next.id) is open: \(next.title(naming))."

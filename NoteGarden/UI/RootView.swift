@@ -27,6 +27,7 @@ struct RootView: View {
                     case .play(let id):
                         LevelPlayView(level: Level.all[id - 1], store: store) { path = [.levels, .intro(id + 1)] }
                             back: { path.removeLast() }
+                            openMenu: { path = [] }
                     case .freePlay: PracticeView(store: store) { showsSettings = true }
                     case .stats: StatsView(stats: store.stats, progress: store.progress)
                     case .help: HelpView(naming: store.settings.naming)
