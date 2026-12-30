@@ -12,15 +12,21 @@ enum Naming: String, Codable, CaseIterable, Identifiable {
     var title: String { self == .letters ? "A–G" : "Do–Re–Mi" }
 
     /// What people usually learn where the phone says they live, or in its language. Both come from the
-    /// phone's own settings.
+    /// phone's own settings. When neither says, it is Do Re Mi.
     static func usual(region: String? = Locale.current.region?.identifier,
                       language: String? = Locale.preferredLanguages.first) -> Naming {
-        let regions: Set = ["AD", "AO", "AR", "BE", "BG", "BO", "BR", "CL", "CO", "CR", "CU", "DO", "EC", "ES", "FR", "GQ", "GR",
-                            "GT", "HN", "IL", "IT", "LU", "MC", "MD", "MX", "MZ", "NI", "PA", "PE", "PT", "PY", "RO", "RU", "SM",
-                            "SV", "TR", "UA", "UY", "VE"]
-        let languages: Set = ["bg", "ca", "el", "es", "eu", "fr", "gl", "he", "it", "pt", "ro", "ru", "tr", "uk"]
         let code = language?.split(whereSeparator: { "-_".contains($0) }).first.map { $0.lowercased() }
-        return region.map(regions.contains) == true || code.map(languages.contains) == true ? .solfege : .letters
+        func isIn(_ regions: Set<String>, _ languages: Set<String>) -> Bool {
+            region.map(regions.contains) == true || code.map(languages.contains) == true
+        }
+        if isIn(["AD", "AO", "AR", "BE", "BG", "BO", "BR", "CL", "CO", "CR", "CU", "DO", "EC", "ES", "FR", "GQ", "GR", "GT", "HN",
+                 "IL", "IT", "LU", "MC", "MD", "MX", "MZ", "NI", "PA", "PE", "PT", "PY", "RO", "RU", "SM", "SV", "TR", "UA", "UY", "VE"],
+                ["bg", "ca", "el", "es", "eu", "fr", "gl", "he", "it", "pt", "ro", "ru", "tr", "uk"]) { return .solfege }
+        if isIn(["AT", "AU", "CA", "CH", "CN", "CZ", "DE", "DK", "EE", "FI", "GB", "GH", "HK", "HR", "HU", "IE", "IN", "IS", "JM", "KE",
+                 "LI", "LV", "MY", "NG", "NL", "NO", "NZ", "PH", "PK", "PL", "RS", "SE", "SG", "SI", "SK", "TT", "US", "ZA"],
+                ["cs", "cy", "da", "de", "en", "et", "fi", "ga", "hi", "hr", "hu", "is", "lv", "nb", "nl", "nn", "no", "pl", "sk", "sl",
+                 "sr", "sv", "zh"]) { return .letters }
+        return .solfege
     }
 }
 
@@ -98,6 +104,11 @@ struct PracticeSettings: Codable, Equatable {
         }
     }
     var isValid: Bool { !notes.isEmpty }
+
+    /// Where to begin when nothing is saved. Whoever has already played keeps the letters they played with.
+    static func first(hasPlayed: Bool, usual: Naming = .usual()) -> PracticeSettings {
+        PracticeSettings(naming: hasPlayed ? .letters : usual)
+    }
 }
 
 enum Landmark: String, CaseIterable, Identifiable {

@@ -8,6 +8,7 @@ import Foundation
         let arguments = UserDefaults.standard
         guard let screen = arguments.string(forKey: "screen") else { return }
         let level = max(arguments.integer(forKey: "level"), 1)
+        if let naming = arguments.string(forKey: "naming").flatMap(Naming.init) { store.settings.naming = naming }
         if arguments.object(forKey: "done") != nil {
             var progress = LevelProgress()
             for level in Level.all.prefix(arguments.integer(forKey: "done")) { progress.record(score: level.questionCount - level.id % 3, for: level) }

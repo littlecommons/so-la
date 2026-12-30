@@ -12,15 +12,15 @@ import Observation
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
+        if let saved: PracticeStats = load("practiceStats") { stats = saved }
+        if let saved: LevelProgress = load("levelProgress") { progress = saved }
         if let saved: PracticeSettings = load("practiceSettings"), saved.isValid {
             settings = saved
         } else {
             // Kept from the first launch on, so the names don't change when the phone's region does.
-            settings = PracticeSettings(naming: .usual())
+            settings = .first(hasPlayed: stats != PracticeStats() || progress != LevelProgress())
             save(settings, "practiceSettings")
         }
-        if let saved: PracticeStats = load("practiceStats") { stats = saved }
-        if let saved: LevelProgress = load("levelProgress") { progress = saved }
     }
 
     /// Counts an answer. The first one of a round also starts a session.

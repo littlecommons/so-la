@@ -120,7 +120,15 @@ func noteNamesStartWithWhatIsUsualNearby() {
     expect(Naming.usual(region: "CA", language: "fr_CA") == .solfege)
     expect(Naming.usual(region: "US", language: "en-US") == .letters)
     expect(Naming.usual(region: "DE", language: "de") == .letters)
-    expect(Naming.usual(region: nil, language: nil) == .letters)
+    expect(Naming.usual(region: "CA", language: "en-CA") == .letters)
+    expect(Naming.usual(region: "JP", language: "en-JP") == .letters)
+    // When nothing is clear, it is Do Re Mi.
+    expect(Naming.usual(region: nil, language: nil) == .solfege)
+    expect(Naming.usual(region: "JP", language: "ja") == .solfege)
+
+    // Names never change under someone who has already played.
+    expect(PracticeSettings.first(hasPlayed: true, usual: .solfege).naming == .letters)
+    expect(PracticeSettings.first(hasPlayed: false, usual: .solfege).naming == .solfege)
 }
 
 func statsAccumulateAndPersist() throws {

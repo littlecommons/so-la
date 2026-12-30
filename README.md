@@ -19,7 +19,7 @@ Requires iOS 17 or later.
 - Octaves 1–6, using scientific pitch numbering (middle C is C4).
 - Individual note-letter filters; scale accidentals apply to the selected letters.
 - Multiple choice with up to four distinct names, or typed answers.
-- A–G or fixed-Do solfège: Do, Re, Mi, Fa, Sol, La, Si. Typed Ti also works.
+- A–G or fixed-Do solfège: Do, Re, Mi, Fa, Sol, La, Si. Typed So and Ti also work. The first choice follows the phone's region and language, without asking for location.
 - Random pitches without immediate repeats, or ascending order that loops.
 - Immediate correction, accuracy, and streak for the current session.
 - Preferences saved on the device. Changing settings starts free play over; stats and levels stay.
@@ -44,7 +44,7 @@ Debug builds can open a screen straight away, for pictures:
 xcrun simctl launch booted com.matiasmoran.sola -skip-intro -screen play -level 4
 ```
 
-The screens are `levels`, `intro`, `play`, `free`, `stats`, `help` and `settings`. Adding `-done 3` replaces the saved progress with made-up progress.
+The screens are `levels`, `intro`, `play`, `free`, `stats`, `help` and `settings`. Adding `-done 3` replaces the saved progress with made-up progress. Adding `-naming solfege` or `-naming letters` sets the note names.
 
 The app icon is drawn by `swift Scripts/GenerateIcon.swift`.
 
